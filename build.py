@@ -39,7 +39,10 @@ CATALOGUE = json.loads((CONTENT / "products.json").read_text(encoding="utf-8"))
 NAV = SITE["nav"]
 PAGES = SITE["pages"]
 TAGLINE = SITE["tagline"]
-PRODUCTS = [p for p in CATALOGUE["products"]
+PHOTOGRAPHY = json.loads((CONTENT / "photography.json").read_text(encoding="utf-8"))
+PHOTO_PRODUCTS = [dict(photo, collection="photography", type="photograph")
+                  for photo in PHOTOGRAPHY]
+PRODUCTS = [p for p in CATALOGUE["products"] + PHOTO_PRODUCTS
             if p.get("status") != "hidden"
             and (PREVIEW or not p.get("preview_only"))]
 PRICE_NOTE = SITE.get("price_note", "")
