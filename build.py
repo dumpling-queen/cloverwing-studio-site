@@ -38,6 +38,12 @@ CATALOGUE = json.loads((CONTENT / "products.json").read_text(encoding="utf-8"))
 
 NAV = SITE["nav"]
 PAGES = SITE["pages"]
+BACKGROUNDS = json.loads((CONTENT / "backgrounds.json").read_text(encoding="utf-8"))
+for page_slug in ("art", "photography", "cute-finds", "about"):
+    banner = BACKGROUNDS.get(f"{page_slug}_banner")
+    if banner:
+        PAGES[page_slug]["hero_image"] = banner
+        PAGES[page_slug]["hero_alt"] = BACKGROUNDS.get(f"{page_slug}_banner_alt", "")
 WEBSITE_TEXT = json.loads((CONTENT / "website-text.json").read_text(encoding="utf-8"))
 INTRO_FIELDS = {
     "books-learning": "books_intro",
@@ -358,9 +364,13 @@ def wash_overrides():
     for slot, (sel, size, pos) in WASH_SLOTS.items():
         found = next((folder / f"{slot}{e}" for e in WASH_EXTS
                       if (folder / f"{slot}{e}").exists()), None)
-        if not found:
+        image = BACKGROUNDS.get(slot)
+        if not image and found:
+            image = "img/washes/" + found.name
+        if not image:
             continue
-        url = link("/assets/img/washes/" + found.name)
+        from urllib.parse import quote
+        url = link("/assets/" + quote(image, safe="/"))
         rules.append(
             f"{sel}{{background:url('{url}') no-repeat {pos}/{size};"
             # a real painted texture brings its own edges, so the gradient
