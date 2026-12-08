@@ -1,0 +1,58 @@
+media:
+  input: assets/img
+  output: img
+
+content:
+  - name: catalogue
+    label: Product catalogue
+    type: file
+    path: content/products.json
+    operations: false
+    fields:
+      - { name: _note, label: Catalogue notes, type: text }
+      - name: products
+        label: Listings
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Title, type: string }
+          - { name: subtitle, label: Subtitle, type: string }
+          - { name: full_description, label: Full description, type: text }
+          - { name: short_description, label: Short description, type: text }
+          - { name: tagline, label: Tagline, type: string }
+          - { name: image, label: Cover or main image, type: image }
+          - { name: thumb, label: Thumbnail, type: image }
+          - { name: images, label: Additional images, type: image, list: true }
+          - { name: alt, label: Image description, type: string }
+          - { name: price, label: Display price, type: string }
+          - { name: currency, label: Currency, type: string }
+          - name: retailers
+            label: Purchase links
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Button text, type: string }
+              - { name: url, label: Purchase link, type: string }
+              - { name: retailer, label: Retailer, type: string }
+              - { name: region, label: Region, type: string }
+              - { name: is_affiliate, label: Affiliate link, type: boolean }
+              - { name: status, label: Status, type: string }
+              - { name: order, label: Display order, type: number }
+              - { name: id, label: Link ID, type: string }
+          - { name: id, label: Listing ID, type: string }
+          - { name: slug, label: Page address, type: string }
+          - { name: collection, label: Collection, type: string }
+          - { name: type, label: Listing type, type: string }
+          - { name: isbn, label: ISBN, type: string }
+          - { name: product_info, label: Product details, type: string }
+          - { name: status, label: Status, type: string }
+          - { name: featured, label: Featured, type: boolean }
+          - { name: order, label: Display order, type: number }
+          - { name: category, label: Category, type: string }
+          - { name: badge, label: Badge, type: string }
+          - { name: features, label: Features, type: string, list: true }
+          - { name: preview_only, label: Preview only, type: boolean }
+          - { name: buy_url, label: Single purchase link, type: string }
+          - { name: button_label, label: Single purchase button text, type: string }
+          - { name: is_affiliate, label: Single link is an affiliate link, type: boolean }
+          - { name: retailer, label: Single link retailer, type: string }
