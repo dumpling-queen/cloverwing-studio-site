@@ -467,13 +467,19 @@ def brandblock(heading, intro, cta=None, cta_href="#gallery", align="center"):
 # ------------------------------------------------------------------ pages --
 
 def build_home():
+    collections = [dict(collection) for collection in SITE["collections"]]
+    if BACKGROUNDS.get("photography_banner"):
+        for collection in collections:
+            if collection["slug"] == "photography":
+                collection["image"] = PAGES["photography"]["hero_image"]
+                collection["alt"] = PAGES["photography"]["hero_alt"]
     tiles = "".join(f"""
       <article class="tile">
         <a class="tile__media" href="{link(t['href'])}" aria-hidden="true" tabindex="-1">{collection_media(t)}</a>
         <h3 class="tile__title"><a href="{link(t['href'])}">{esc(t['title'])}</a></h3>
         <p class="tile__text">{esc(t['text'])}</p>
         <p class="tile__cta"><a class="btn btn--ghost" href="{link(t['href'])}">{esc(t['cta'])} {ARR}</a></p>
-      </article>""" for t in SITE["collections"])
+      </article>""" for t in collections)
 
     body = f"""
 <section class="hero">
