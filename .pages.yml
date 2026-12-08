@@ -74,3 +74,14 @@ content:
       - { name: short_description, label: Gallery caption, type: text }
       - { name: full_description, label: Photo story, type: text }
       - { name: order, label: Display order, type: number }
+  - name: website-text
+    label: Website text
+    type: file
+    path: content/website-text.json
+    operations: false
+    fields:
+      - { name: home_intro, label: Homepage introduction, type: text, required: true }
+      - { name: books_intro, label: Books and Learning introduction, type: text, required: true }
+      - { name: art_intro, label: Art introduction, type: text, required: true }
+      - { name: photography_intro, label: Photography introduction, type: text, required: true }
+      - { name: cute_finds_intro, label: Cute Finds introduction, type: text, required: true }
