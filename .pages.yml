@@ -103,3 +103,5 @@ content:
       - { name: cute-finds_banner_alt, label: Cute Finds banner image description, type: string }
       - { name: about_banner, label: About banner, type: image }
       - { name: about_banner_alt, label: About banner image description, type: string }
+      - { name: books_tile, label: Books and Learning homepage tile, type: image }
+      - { name: books_tile_alt, label: Books tile image description, type: string }
