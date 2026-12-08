@@ -470,9 +470,13 @@ def build_home():
     collections = [dict(collection) for collection in SITE["collections"]]
     for collection in collections:
         slug = collection["slug"]
-        if slug in ("photography", "art", "cute-finds") and BACKGROUNDS.get(f"{slug}_banner"):
-            collection["image"] = PAGES[slug]["hero_image"]
-            collection["alt"] = PAGES[slug]["hero_alt"]
+        if slug == "books" and BACKGROUNDS.get("books_tile"):
+            collection["image"] = BACKGROUNDS["books_tile"]
+            collection["alt"] = BACKGROUNDS.get("books_tile_alt", "")
+        page_slug = "cute-finds" if slug == "finds" else slug
+        if page_slug in ("photography", "art", "cute-finds") and BACKGROUNDS.get(f"{page_slug}_banner"):
+            collection["image"] = PAGES[page_slug]["hero_image"]
+            collection["alt"] = PAGES[page_slug]["hero_alt"]
     tiles = "".join(f"""
       <article class="tile">
         <a class="tile__media" href="{link(t['href'])}" aria-hidden="true" tabindex="-1">{collection_media(t)}</a>
