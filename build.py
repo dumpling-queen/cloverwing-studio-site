@@ -38,6 +38,15 @@ CATALOGUE = json.loads((CONTENT / "products.json").read_text(encoding="utf-8"))
 
 NAV = SITE["nav"]
 PAGES = SITE["pages"]
+WEBSITE_TEXT = json.loads((CONTENT / "website-text.json").read_text(encoding="utf-8"))
+INTRO_FIELDS = {
+    "books-learning": "books_intro",
+    "art": "art_intro",
+    "photography": "photography_intro",
+    "cute-finds": "cute_finds_intro",
+}
+for page_slug, field in INTRO_FIELDS.items():
+    PAGES[page_slug]["intro"] = WEBSITE_TEXT[field]
 TAGLINE = SITE["tagline"]
 PHOTOGRAPHY = json.loads((CONTENT / "photography.json").read_text(encoding="utf-8"))
 PHOTO_PRODUCTS = [dict(photo, collection="photography", type="photograph")
@@ -462,7 +471,7 @@ def build_home():
     {logo('lg')}
     <h1 class="wordmark">{esc(SITE['name'])}</h1>
     <p class="tagline">{esc(TAGLINE)}</p>
-    <p class="hero__lede">Books, art, photography and little treasures<br>for a more beautiful everyday.</p>
+    <p class="hero__lede">{'<br>'.join(esc(line) for line in WEBSITE_TEXT["home_intro"].splitlines())}</p>
     <p><a class="btn" href="#collections">Explore the Collections {ARR}</a></p>
   </div>
 </section>
