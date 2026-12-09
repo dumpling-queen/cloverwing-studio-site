@@ -466,7 +466,7 @@ def brandblock(heading, intro, cta=None, cta_href="#gallery", align="center"):
 
 # ------------------------------------------------------------------ pages --
 
-def build_home():
+def collection_tiles():
     collections = [dict(collection) for collection in SITE["collections"]]
     for collection in collections:
         slug = collection["slug"]
@@ -477,13 +477,18 @@ def build_home():
         if page_slug in ("photography", "art", "cute-finds") and BACKGROUNDS.get(f"{page_slug}_banner"):
             collection["image"] = PAGES[page_slug]["hero_image"]
             collection["alt"] = PAGES[page_slug]["hero_alt"]
+    return collections
+   
+
+    
+def build_home():
     tiles = "".join(f"""
       <article class="tile">
         <a class="tile__media" href="{link(t['href'])}" aria-hidden="true" tabindex="-1">{collection_media(t)}</a>
         <h3 class="tile__title"><a href="{link(t['href'])}">{esc(t['title'])}</a></h3>
         <p class="tile__text">{esc(t['text'])}</p>
         <p class="tile__cta"><a class="btn btn--ghost" href="{link(t['href'])}">{esc(t['cta'])} {ARR}</a></p>
-      </article>""" for t in collections)
+      </article>""" for t in collections_tiles())
 
     body = f"""
 <section class="hero">
@@ -962,7 +967,7 @@ def build_about():
         <a class="circle" href="{link(c['href'])}">
           <span class="circle__media">{collection_media(c, sizes="200px")}{handdrawn_ring(n)}</span>
           <span class="circle__label">{esc(c['title'])}</span>
-        </a>""" for n, c in enumerate(SITE["collections"]))
+        </a>""" for n, c in enumerate(collection_tiles()))
 
     body = f"""
 <section class="hero hero--split hero--about">
