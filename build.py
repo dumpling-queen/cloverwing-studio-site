@@ -488,7 +488,7 @@ def build_home():
         <h3 class="tile__title"><a href="{link(t['href'])}">{esc(t['title'])}</a></h3>
         <p class="tile__text">{esc(t['text'])}</p>
         <p class="tile__cta"><a class="btn btn--ghost" href="{link(t['href'])}">{esc(t['cta'])} {ARR}</a></p>
-      </article>""" for t in collections_tiles())
+      </article>""" for t in collection_tiles())
 
     body = f"""
 <section class="hero">
