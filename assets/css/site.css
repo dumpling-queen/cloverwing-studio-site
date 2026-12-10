@@ -1175,8 +1175,9 @@ p:last-child { margin-bottom: 0; }
 }
 .circle__media > img,
 .circle__media > svg.ph {
+  position: absolute;
+  inset: 7%;
   width: 86%; height: 86%;
-  margin: 7%;
   border-radius: 50%;
   object-fit: cover;
 }

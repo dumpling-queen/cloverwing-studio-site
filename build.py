@@ -15,6 +15,7 @@ Rules that matter:
   * The typewriter face is reserved for the brand tagline.
 """
 
+import hashlib
 import json
 import pathlib
 import shutil
@@ -185,8 +186,20 @@ def collection_media(c, sizes="(max-width: 1000px) 44vw, 260px"):
     """The homepage tiles and the About circles both call this, so supplying
     an image in site.json updates both places at once."""
     if c.get("image"):
-        ss = small_variant(c["image"], 480, 900)
-        return (f'<img src="{link("/assets/" + c["image"])}" '
+        image = c["image"]
+        source = ASSETS / image
+        ss = None
+        if source.is_file():
+            # Key the prepared tile images to the upload bytes so a replacement
+            # in Pages CMS cannot accidentally serve the previous picture.
+            with source.open("rb") as file:
+                key = hashlib.file_digest(file, "sha256").hexdigest()[:16]
+            prepared = f"img/collections/{key}.webp"
+            if (ASSETS / prepared).is_file():
+                image = prepared
+        if pathlib.PurePosixPath(image).suffix == ".webp":
+            ss = small_variant(image, 480, 900)
+        return (f'<img src="{link("/assets/" + image)}" '
                 + (ss or "")
                 + (f'sizes="{sizes}" ' if ss else "")
                 + f'width="900" height="900" loading="lazy" '
