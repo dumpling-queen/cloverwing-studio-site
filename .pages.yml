@@ -105,3 +105,5 @@ content:
       - { name: about_banner_alt, label: About banner image description, type: string }
       - { name: books_tile, label: Books and Learning homepage tile, type: image }
       - { name: books_tile_alt, label: Books tile image description, type: string }
+      - { name: books-learning_banner, label: Books and Learning page banner, type: image }
+      - { name: books-learning_banner_alt, label: Books and Learning banner image description, type: string }
