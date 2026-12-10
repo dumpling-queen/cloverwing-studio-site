@@ -103,7 +103,13 @@ content:
       - { name: cute-finds_banner_alt, label: Cute Finds banner image description, type: string }
       - { name: about_banner, label: About banner, type: image }
       - { name: about_banner_alt, label: About banner image description, type: string }
-      - { name: books_tile, label: Books and Learning homepage tile, type: image }
-      - { name: books_tile_alt, label: Books tile image description, type: string }
       - { name: books-learning_banner, label: Books and Learning page banner, type: image }
       - { name: books-learning_banner_alt, label: Books and Learning banner image description, type: string }
+      - { name: books_tile, label: Books and Learning tile (Home and About), type: image }
+      - { name: books_tile_alt, label: Books and Learning tile image description, type: string }
+      - { name: art_tile, label: Art tile (Home and About), type: image }
+      - { name: art_tile_alt, label: Art tile image description, type: string }
+      - { name: photography_tile, label: Photography tile (Home and About), type: image }
+      - { name: photography_tile_alt, label: Photography tile image description, type: string }
+      - { name: finds_tile, label: Cute Finds tile (Home and About), type: image }
+      - { name: finds_tile_alt, label: Cute Finds tile image description, type: string }

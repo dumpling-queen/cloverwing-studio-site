@@ -486,14 +486,11 @@ def brandblock(heading, intro, cta=None, cta_href="#gallery", align="center"):
 def collection_tiles():
     collections = [dict(collection) for collection in SITE["collections"]]
     for collection in collections:
-        slug = collection["slug"]
-        if slug == "books" and BACKGROUNDS.get("books_tile"):
-            collection["image"] = BACKGROUNDS["books_tile"]
-            collection["alt"] = BACKGROUNDS.get("books_tile_alt", "")
-        page_slug = "cute-finds" if slug == "finds" else slug
-        if page_slug in ("photography", "art", "cute-finds") and BACKGROUNDS.get(f"{page_slug}_banner"):
-            collection["image"] = PAGES[page_slug]["hero_image"]
-            collection["alt"] = PAGES[page_slug]["hero_alt"]
+        tile_key = f"{collection['slug']}_tile"
+        image = BACKGROUNDS.get(tile_key)
+        if image:
+            collection["image"] = image
+            collection["alt"] = BACKGROUNDS.get(f"{tile_key}_alt", "")
     return collections
    
 
