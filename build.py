@@ -496,6 +496,15 @@ def collection_tiles():
 
     
 def build_home():
+    from urllib.parse import quote
+
+    flowers = []
+    for side in ("left", "right"):
+        image = BACKGROUNDS.get(f"home_flowers_{side}")
+        if image:
+            src = link("/assets/" + quote(image, safe="/"))
+            flowers.append(f'<img class="home-flowers home-flowers--{side}" src="{src}" alt="">')
+
     tiles = "".join(f"""
       <article class="tile">
         <a class="tile__media" href="{link(t['href'])}" aria-hidden="true" tabindex="-1">{collection_media(t)}</a>
@@ -506,6 +515,7 @@ def build_home():
 
     body = f"""
 <section class="hero">
+  {"".join(flowers)}
   <div class="wrap hero__inner">
     {logo('lg')}
     <h1 class="wordmark">{esc(SITE['name'])}</h1>
