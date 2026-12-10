@@ -40,11 +40,15 @@ CATALOGUE = json.loads((CONTENT / "products.json").read_text(encoding="utf-8"))
 NAV = SITE["nav"]
 PAGES = SITE["pages"]
 BACKGROUNDS = json.loads((CONTENT / "backgrounds.json").read_text(encoding="utf-8"))
-for page_slug in ("art", "photography", "cute-finds", "about"):
+for page_slug in ("art", "photography", "cute-finds", "about", "books-learning"):
     banner = BACKGROUNDS.get(f"{page_slug}_banner")
     if banner:
         PAGES[page_slug]["hero_image"] = banner
         PAGES[page_slug]["hero_alt"] = BACKGROUNDS.get(f"{page_slug}_banner_alt", "")
+books_page = PAGES["books-learning"]
+books_page.setdefault("hero_image", next(c["image"] for c in SITE["collections"] if c["slug"] == "books"))
+books_page.setdefault("hero_alt", next(c["alt"] for c in SITE["collections"] if c["slug"] == "books"))
+
 WEBSITE_TEXT = json.loads((CONTENT / "website-text.json").read_text(encoding="utf-8"))
 INTRO_FIELDS = {
     "books-learning": "books_intro",
@@ -594,10 +598,7 @@ def build_books():
       </div>"""
 
     body = f"""
-<section class="hero hero--page">
-  <div class="wrap hero__inner">{brandblock(cfg['title'], cfg['intro'])}
-  </div>
-</section>
+{wide_hero("books-learning", cfg, brandblock(cfg["title"], cfg["intro"]))}
 
 <section class="section section--tight" aria-label="The Cloverwing bookshelf">
   <div class="wrap">
@@ -630,18 +631,19 @@ PLACEHOLDER_HERO = {
 }
 
 
-def hero_media(slug, cfg):
-    """A real photograph when the config names one, otherwise the drawn
-    stand-in. Swapping an image is one line in content/site.json."""
-    if cfg.get("hero_image"):
-        ss = small_variant(cfg["hero_image"], 900, 1600)
-        return (f'<div class="heromedia heromedia--photo">'
-                f'<img class="heromedia__img" src="{link("/assets/" + cfg["hero_image"])}" '
-                + (ss or "")
-                + ('sizes="(max-width: 900px) 92vw, 48vw" ' if ss else "")
-                + f'width="1600" height="1195" alt="{esc(cfg.get("hero_alt", ""))}" '
-                f'fetchpriority="high"></div>')
-    return f'<div class="heromedia heromedia--fade">{PLACEHOLDER_HERO[slug]}</div>'
+def wide_hero(slug, cfg, copy):
+    image = cfg["hero_image"]
+    srcset = small_variant(image, 900, 1600) or ""
+    sizes = 'sizes="100vw" ' if srcset else ""
+    return f"""
+<section class="hero hero--wide hero--wide-{slug}">
+  <img class="hero__wide-image" src="{link('/assets/' + image)}" {srcset}{sizes}
+       alt="{esc(cfg.get('hero_alt', ''))}" fetchpriority="high">
+  <div class="wrap hero__wide-inner">
+    <div class="hero__wide-copy">{copy}</div>
+  </div>
+</section>
+"""
 
 
 def build_collection(slug, active, art_key):
@@ -673,13 +675,7 @@ def build_collection(slug, active, art_key):
       <a href="{link('/affiliate-disclosure/')}">Read more</a>.</p>"""
 
     body = f"""
-<section class="hero hero--split">
-  <div class="wrap hero__split">
-    <div class="hero__text">{brandblock(cfg['title'], cfg['intro'], cfg['cta'], '#gallery')}
-    </div>
-    {hero_media(slug, cfg)}
-  </div>
-</section>
+{wide_hero(slug, cfg, brandblock(cfg["title"], cfg["intro"], cfg["cta"], "#gallery"))}
 
 <section class="section section--gallery" id="gallery" aria-labelledby="gallery-heading">
   <div class="wrap">
@@ -982,19 +978,14 @@ def build_about():
           <span class="circle__label">{esc(c['title'])}</span>
         </a>""" for n, c in enumerate(collection_tiles()))
 
-    body = f"""
-<section class="hero hero--split hero--about">
-  <div class="wrap hero__split">
-    <div class="hero__text about__text">
+    intro = f"""
       {logo('lg')}
       <p class="brandline">{esc(SITE['name'])}</p>
       <p class="tagline">{esc(TAGLINE)}</p>
       <h1 class="page-title page-title--wash">{esc(cfg['title'])}</h1>
-      {paras}
-    </div>
-    {hero_media('about', cfg)}
-  </div>
-</section>
+      <div class="about__text">{paras}</div>"""
+    body = f"""
+{wide_hero("about", cfg, intro)}
 
 <section class="section section--tight circles-band" aria-label="Our collections">
   <div class="wrap circles">{circles}
