@@ -56,3 +56,52 @@ content:
           - { name: button_label, label: Single purchase button text, type: string }
           - { name: is_affiliate, label: Single link is an affiliate link, type: boolean }
           - { name: retailer, label: Single link retailer, type: string }
+  - name: photography
+    label: Photography
+    type: file
+    path: content/photography.json
+    list: true
+    operations: false
+    fields:
+      - { name: name, label: Photo title, type: string, required: true }
+      - name: slug
+        label: Page address
+        type: string
+        required: true
+        description: Use a unique name with lowercase letters, numbers and hyphens.
+      - { name: image, label: Photograph, type: image, required: true }
+      - { name: alt, label: Image description, type: string, required: true }
+      - { name: short_description, label: Gallery caption, type: text }
+      - { name: full_description, label: Photo story, type: text }
+      - { name: order, label: Display order, type: number }
+  - name: website-text
+    label: Website text
+    type: file
+    path: content/website-text.json
+    operations: false
+    fields:
+      - { name: home_intro, label: Homepage introduction, type: text, required: true }
+      - { name: books_intro, label: Books and Learning introduction, type: text, required: true }
+      - { name: art_intro, label: Art introduction, type: text, required: true }
+      - { name: photography_intro, label: Photography introduction, type: text, required: true }
+      - { name: cute_finds_intro, label: Cute Finds introduction, type: text, required: true }
+  - name: backgrounds
+    label: Backgrounds
+    type: file
+    path: content/backgrounds.json
+    operations: false
+    fields:
+      - { name: ribbon, label: Homepage watercolour band, type: image }
+      - { name: closing, label: About page closing wash, type: image }
+      - { name: footer, label: Footer wash, type: image }
+      - { name: title, label: Page title wash, type: image }
+      - { name: art_banner, label: Art banner, type: image }
+      - { name: art_banner_alt, label: Art banner image description, type: string }
+      - { name: photography_banner, label: Photography banner, type: image }
+      - { name: photography_banner_alt, label: Photography banner image description, type: string }
+      - { name: cute-finds_banner, label: Cute Finds banner, type: image }
+      - { name: cute-finds_banner_alt, label: Cute Finds banner image description, type: string }
+      - { name: about_banner, label: About banner, type: image }
+      - { name: about_banner_alt, label: About banner image description, type: string }
+      - { name: books_tile, label: Books and Learning homepage tile, type: image }
+      - { name: books_tile_alt, label: Books tile image description, type: string }

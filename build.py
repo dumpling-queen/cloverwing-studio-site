@@ -15,6 +15,7 @@ Rules that matter:
   * The typewriter face is reserved for the brand tagline.
 """
 
+import hashlib
 import json
 import pathlib
 import shutil
@@ -38,8 +39,26 @@ CATALOGUE = json.loads((CONTENT / "products.json").read_text(encoding="utf-8"))
 
 NAV = SITE["nav"]
 PAGES = SITE["pages"]
+BACKGROUNDS = json.loads((CONTENT / "backgrounds.json").read_text(encoding="utf-8"))
+for page_slug in ("art", "photography", "cute-finds", "about"):
+    banner = BACKGROUNDS.get(f"{page_slug}_banner")
+    if banner:
+        PAGES[page_slug]["hero_image"] = banner
+        PAGES[page_slug]["hero_alt"] = BACKGROUNDS.get(f"{page_slug}_banner_alt", "")
+WEBSITE_TEXT = json.loads((CONTENT / "website-text.json").read_text(encoding="utf-8"))
+INTRO_FIELDS = {
+    "books-learning": "books_intro",
+    "art": "art_intro",
+    "photography": "photography_intro",
+    "cute-finds": "cute_finds_intro",
+}
+for page_slug, field in INTRO_FIELDS.items():
+    PAGES[page_slug]["intro"] = WEBSITE_TEXT[field]
 TAGLINE = SITE["tagline"]
-PRODUCTS = [p for p in CATALOGUE["products"]
+PHOTOGRAPHY = json.loads((CONTENT / "photography.json").read_text(encoding="utf-8"))
+PHOTO_PRODUCTS = [dict(photo, collection="photography", type="photograph")
+                  for photo in PHOTOGRAPHY]
+PRODUCTS = [p for p in CATALOGUE["products"] + PHOTO_PRODUCTS
             if p.get("status") != "hidden"
             and (PREVIEW or not p.get("preview_only"))]
 PRICE_NOTE = SITE.get("price_note", "")
@@ -167,8 +186,20 @@ def collection_media(c, sizes="(max-width: 1000px) 44vw, 260px"):
     """The homepage tiles and the About circles both call this, so supplying
     an image in site.json updates both places at once."""
     if c.get("image"):
-        ss = small_variant(c["image"], 480, 900)
-        return (f'<img src="{link("/assets/" + c["image"])}" '
+        image = c["image"]
+        source = ASSETS / image
+        ss = None
+        if source.is_file():
+            # Key the prepared tile images to the upload bytes so a replacement
+            # in Pages CMS cannot accidentally serve the previous picture.
+            with source.open("rb") as file:
+                key = hashlib.file_digest(file, "sha256").hexdigest()[:16]
+            prepared = f"img/collections/{key}.webp"
+            if (ASSETS / prepared).is_file():
+                image = prepared
+        if pathlib.PurePosixPath(image).suffix == ".webp":
+            ss = small_variant(image, 480, 900)
+        return (f'<img src="{link("/assets/" + image)}" '
                 + (ss or "")
                 + (f'sizes="{sizes}" ' if ss else "")
                 + f'width="900" height="900" loading="lazy" '
@@ -346,9 +377,13 @@ def wash_overrides():
     for slot, (sel, size, pos) in WASH_SLOTS.items():
         found = next((folder / f"{slot}{e}" for e in WASH_EXTS
                       if (folder / f"{slot}{e}").exists()), None)
-        if not found:
+        image = BACKGROUNDS.get(slot)
+        if not image and found:
+            image = "img/washes/" + found.name
+        if not image:
             continue
-        url = link("/assets/img/washes/" + found.name)
+        from urllib.parse import quote
+        url = link("/assets/" + quote(image, safe="/"))
         rules.append(
             f"{sel}{{background:url('{url}') no-repeat {pos}/{size};"
             # a real painted texture brings its own edges, so the gradient
@@ -444,6 +479,21 @@ def brandblock(heading, intro, cta=None, cta_href="#gallery", align="center"):
 
 # ------------------------------------------------------------------ pages --
 
+def collection_tiles():
+    collections = [dict(collection) for collection in SITE["collections"]]
+    for collection in collections:
+        slug = collection["slug"]
+        if slug == "books" and BACKGROUNDS.get("books_tile"):
+            collection["image"] = BACKGROUNDS["books_tile"]
+            collection["alt"] = BACKGROUNDS.get("books_tile_alt", "")
+        page_slug = "cute-finds" if slug == "finds" else slug
+        if page_slug in ("photography", "art", "cute-finds") and BACKGROUNDS.get(f"{page_slug}_banner"):
+            collection["image"] = PAGES[page_slug]["hero_image"]
+            collection["alt"] = PAGES[page_slug]["hero_alt"]
+    return collections
+   
+
+    
 def build_home():
     tiles = "".join(f"""
       <article class="tile">
@@ -451,7 +501,7 @@ def build_home():
         <h3 class="tile__title"><a href="{link(t['href'])}">{esc(t['title'])}</a></h3>
         <p class="tile__text">{esc(t['text'])}</p>
         <p class="tile__cta"><a class="btn btn--ghost" href="{link(t['href'])}">{esc(t['cta'])} {ARR}</a></p>
-      </article>""" for t in SITE["collections"])
+      </article>""" for t in collection_tiles())
 
     body = f"""
 <section class="hero">
@@ -459,7 +509,7 @@ def build_home():
     {logo('lg')}
     <h1 class="wordmark">{esc(SITE['name'])}</h1>
     <p class="tagline">{esc(TAGLINE)}</p>
-    <p class="hero__lede">Books, art, photography and little treasures<br>for a more beautiful everyday.</p>
+    <p class="hero__lede">{'<br>'.join(esc(line) for line in WEBSITE_TEXT["home_intro"].splitlines())}</p>
     <p><a class="btn" href="#collections">Explore the Collections {ARR}</a></p>
   </div>
 </section>
@@ -930,7 +980,7 @@ def build_about():
         <a class="circle" href="{link(c['href'])}">
           <span class="circle__media">{collection_media(c, sizes="200px")}{handdrawn_ring(n)}</span>
           <span class="circle__label">{esc(c['title'])}</span>
-        </a>""" for n, c in enumerate(SITE["collections"]))
+        </a>""" for n, c in enumerate(collection_tiles()))
 
     body = f"""
 <section class="hero hero--split hero--about">
