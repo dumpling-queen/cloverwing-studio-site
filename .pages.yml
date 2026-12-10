@@ -92,6 +92,14 @@ content:
     operations: false
     fields:
       - { name: ribbon, label: Homepage watercolour band, type: image }
+      - name: home_flowers_left
+        label: Homepage flowers (left)
+        type: image
+        description: Decorative artwork for the upper-left edge. Use a transparent PNG or WebP.
+      - name: home_flowers_right
+        label: Homepage flowers (right)
+        type: image
+        description: Decorative artwork for the lower-right edge. Use a transparent PNG or WebP.
       - { name: closing, label: About page closing wash, type: image }
       - { name: footer, label: Footer wash, type: image }
       - { name: title, label: Page title wash, type: image }

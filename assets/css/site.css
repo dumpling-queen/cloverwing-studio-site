@@ -276,6 +276,21 @@ p:last-child { margin-bottom: 0; }
 
 .hero__inner { position: relative; z-index: 2; max-width: 44rem; margin-inline: auto; }
 
+/* Decorative artwork frames the homepage without entering the text column. */
+.home-flowers {
+  position: absolute;
+  width: min(25%, calc((100% - 44rem) / 2), 23rem);
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.home-flowers--left { top: 0; left: 0; object-position: left top; }
+.home-flowers--right { bottom: 0; right: 0; object-position: right bottom; }
+
+@media (max-width: 52rem) {
+  .home-flowers { display: none; }
+}
+
 .wordmark {
   font-family: var(--serif);
   font-size: clamp(2.5rem, 6vw, 4.25rem);
@@ -1199,16 +1214,24 @@ p:last-child { margin-bottom: 0; }
 /* ----------------------------------------------------------- closing ---- */
 
 .closing { padding-block: clamp(2rem, 4vw, 3rem); margin-block: clamp(1.25rem, 2.5vw, 2rem); }
+@font-face {
+  font-family: "Oooh Baby";
+  src: url("../fonts/oooh-baby-latin-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 .closing__text {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: .8rem;
-  font-family: "Caveat", cursive;
-  font-weight: 500;
-  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  font-family: "Oooh Baby", "Caveat", cursive;
+  font-weight: 400;
+  font-size: clamp(2rem, 5.2vw, 3.75rem);
   color: var(--green);
-  line-height: 1.1;
+  line-height: 1.25;
   margin: 0;
   text-align: center;
 }
