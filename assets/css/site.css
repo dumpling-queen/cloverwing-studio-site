@@ -276,6 +276,21 @@ p:last-child { margin-bottom: 0; }
 
 .hero__inner { position: relative; z-index: 2; max-width: 44rem; margin-inline: auto; }
 
+/* Decorative artwork frames the homepage without entering the text column. */
+.home-flowers {
+  position: absolute;
+  width: min(25%, calc((100% - 44rem) / 2), 23rem);
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.home-flowers--left { top: 0; left: 0; object-position: left top; }
+.home-flowers--right { bottom: 0; right: 0; object-position: right bottom; }
+
+@media (max-width: 52rem) {
+  .home-flowers { display: none; }
+}
+
 .wordmark {
   font-family: var(--serif);
   font-size: clamp(2.5rem, 6vw, 4.25rem);
