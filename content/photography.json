@@ -1,8 +1,47 @@
 [
   {
-    "name": "Red Rose Close-Up",
+    "name": "A Quiet Romance",
     "slug": "red-rose-close-up",
     "image": "img/EDIT PC030287 Rose.jpg",
-    "alt": "A close-up of a red rose against a dark green background."
+    "alt": "A deep red rose with softly illuminated, layered petals against a dark, moody botanical background.",
+    "short_description": "A little romance, unfolding one petal at a time.",
+    "full_description": "There is something wonderfully old-fashioned about a rose.\n\nPerhaps it is the way its petals curl and fold into one another, or the way it catches the light, reminiscent of a painting hanging in an old country cottage.\n\nA little reminder that romance can be found in the simplest of things.",
+    "order": 1
+  },
+  {
+    "name": "Where Fairies Dwell",
+    "slug": "where-fairies-dwell",
+    "image": "img/EDIT PC100444 Purple Garden.jpg",
+    "alt": "Delicate purple flowers cascading beneath sunlit green foliage, surrounded by soft shadows and dappled garden light.",
+    "short_description": "A little corner of the garden where the light dances and fairies might just dwell.",
+    "full_description": "There are little pockets of magic tucked away in the most ordinary of places.\n\nWith sunlight filtering through the leaves and tiny purple blooms hanging like little fairy lanterns, this corner of the garden feels like the entrance to a secret world.\n\nOne that might just reveal itself if you sit quietly enough.",
+    "order": 2
+  },
+  {
+    "name": "Soft as a Whisper",
+    "slug": "soft-as-a-whisper",
+    "image": "img/EDIT PC100470 White Cluster Flowers.jpg",
+    "alt": "Delicate clusters of fluffy white flowers with fine, feathery stamens nestled among soft green foliage.",
+    "short_description": "Little clouds of white, gathered along a leafy branch.",
+    "full_description": "If clouds grew on trees, I imagine they might look a little like this.\n\nHundreds of tiny white threads reaching out in every direction, each tipped with the smallest speck of colour.\n\nThe sort of flower that makes you curious enough to lean a little closer.",
+    "order": 3
+  },
+  {
+    "name": "Pink Fireworks",
+    "slug": "pink-fireworks",
+    "image": "img/EDIT PC100475 Pink Clusters on Branch.jpg",
+    "alt": "Clusters of vibrant pink blossoms with long, delicate white stamens against a softly blurred background of deep green and pink.",
+    "short_description": "A tiny celebration taking place in the garden.",
+    "full_description": "Who says fireworks are reserved for the night sky?\n\nHere, tucked away among the greenery, little bursts of pink put on a show of their own. Some are still tightly wrapped in their buds, while others are already reaching out in every direction.\n\nA garden party in miniature.",
+    "order": 4
+  },
+  {
+    "name": "Suspended in Silk",
+    "slug": "suspended-in-silk",
+    "image": "img/EDIT PC070354 Spider.jpg",
+    "alt": "A delicate green spider suspended on fine strands of silvery silk against a softly blurred background of sunlit foliage.",
+    "short_description": "A little artist and its delicate masterpiece.",
+    "full_description": "Some of the most intricate works of art are created by the smallest of artists.\n\nThread by thread, a little spider weaves its masterpiece, almost invisible until the light catches it just so.\n\nI wonder how many tiny galleries we walk past every day.",
+    "order": 5
   }
 ]
