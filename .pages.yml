@@ -73,6 +73,27 @@ content:
       - { name: alt, label: Image description, type: string, required: true }
       - { name: short_description, label: Gallery caption, type: text }
       - { name: full_description, label: Photo story, type: text }
+      - name: availability
+        label: Availability
+        type: select
+        default: Display Only
+        options:
+          values: ["Display Only", "Coming Soon", "Available"]
+        description: Choose Available and add a purchase link to show the button and optional price.
+      - name: buy_url
+        label: Purchase link
+        type: string
+        description: Paste the full shop link starting with https://
+      - name: price
+        label: Price (AUD)
+        type: string
+        description: Enter the amount without a dollar sign, e.g. 29.95. Leave blank to hide the price.
+      - name: button_label
+        label: Button text
+        type: select
+        default: Buy Print
+        options:
+          values: ["Buy Print", "Download", "Shop Now"]
       - { name: order, label: Display order, type: number }
   - name: website-text
     label: Website text
