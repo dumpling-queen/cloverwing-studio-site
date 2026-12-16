@@ -20,6 +20,7 @@ import json
 import pathlib
 import shutil
 import sys
+from urllib.parse import urlsplit
 
 ROOT = pathlib.Path(__file__).parent
 CONTENT = ROOT / "content"
@@ -60,8 +61,28 @@ for page_slug, field in INTRO_FIELDS.items():
     PAGES[page_slug]["intro"] = WEBSITE_TEXT[field]
 TAGLINE = SITE["tagline"]
 PHOTOGRAPHY = json.loads((CONTENT / "photography.json").read_text(encoding="utf-8"))
-PHOTO_PRODUCTS = [dict(photo, collection="photography", type="photograph")
-                  for photo in PHOTOGRAPHY]
+
+
+def photo_product(photo):
+    product = dict(photo, collection="photography", type="photograph")
+    availability = photo.get("availability")
+    url = (photo.get("buy_url") or "").strip()
+    try:
+        parts = urlsplit(url)
+        valid = (parts.scheme == "https" and parts.hostname and not parts.username
+                 and not any(c.isspace() for c in url) and parts.port != 0)
+    except ValueError:
+        valid = False
+    if availability == "Available" and valid:
+        product["buy_url"] = url
+        product["button_label"] = photo.get("button_label") or "Buy Print"
+    else:
+        product.pop("buy_url", None)
+        product.pop("price", None)
+    return product
+
+
+PHOTO_PRODUCTS = [photo_product(photo) for photo in PHOTOGRAPHY]
 PRODUCTS = [p for p in CATALOGUE["products"] + PHOTO_PRODUCTS
             if p.get("status") != "hidden"
             and (PREVIEW or not p.get("preview_only"))]
@@ -725,7 +746,9 @@ def build_product_pages():
     """One template for every collection. Every block below is optional and
     appears only when the catalogue record carries it."""
     for p in PRODUCTS:
-        coming = p.get("status") == "coming-soon"
+        photo = p.get("type") == "photograph"
+        coming = (p.get("availability") == "Coming Soon" if photo
+                  else p.get("status") == "coming-soon")
 
         # --- image gallery: primary plus optional thumbnails -----------------
         shots = [p["image"]] + list(p.get("images") or [])
@@ -768,6 +791,8 @@ def build_product_pages():
 
         if coming:
             act = '<p class="pending">Coming soon.</p>'
+        elif photo and not p.get("buy_url"):
+            act = ""
         elif shops:
             buttons = "".join(retailer_button(r["label"], r["url"], r.get("is_affiliate"))
                               for r in shops)
