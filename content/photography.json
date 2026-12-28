@@ -43,5 +43,14 @@
     "short_description": "A little artist and its delicate masterpiece.",
     "full_description": "Some of the most intricate works of art are created by the smallest of artists.\n\nThread by thread, a little spider weaves its masterpiece, almost invisible until the light catches it just so.\n\nI wonder how many tiny galleries we walk past every day.",
     "order": 5
+  },
+  {
+    "name": "Garden Jewels",
+    "slug": "garden-jewels",
+    "image": "img/EDIT PC240599 Pink Berries.jpg",
+    "alt": "Rain-kissed pink berries nestled amongst soft green foliage, with delicate water droplets and a dreamy botanical background.",
+    "short_description": "Little jewels of the garden, glistening with the delicate magic of raindrops.",
+    "full_description": "Nestled amongst lush green leaves, a cluster of vibrant pink berries catches the light, each tiny droplet adding a touch of sparkle. Beyond them, soft echoes of pink dissolve into the garden, creating a quiet, dreamlike scene. A reminder that even the smallest corners of nature hold extraordinary beauty.",
+    "order": 6
   }
 ]
