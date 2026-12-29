@@ -57,7 +57,7 @@ content:
           - { name: is_affiliate, label: Single link is an affiliate link, type: boolean }
           - { name: retailer, label: Single link retailer, type: string }
   - name: photography
-    label: Photography
+    label: Art & Photography
     type: file
     path: content/photography.json
     list: true
@@ -103,8 +103,8 @@ content:
     fields:
       - { name: home_intro, label: Homepage introduction, type: text, required: true }
       - { name: books_intro, label: Books and Learning introduction, type: text, required: true }
-      - { name: art_intro, label: Art introduction, type: text, required: true }
-      - { name: photography_intro, label: Photography introduction, type: text, required: true }
+      - { name: art_intro, label: Standalone Art introduction (hidden), type: text, required: true }
+      - { name: photography_intro, label: Art & Photography introduction, type: text, required: true }
       - { name: cute_finds_intro, label: Cute Finds introduction, type: text, required: true }
   - name: backgrounds
     label: Backgrounds
@@ -124,10 +124,10 @@ content:
       - { name: closing, label: About page closing wash, type: image }
       - { name: footer, label: Footer wash, type: image }
       - { name: title, label: Page title wash, type: image }
-      - { name: art_banner, label: Art banner, type: image }
-      - { name: art_banner_alt, label: Art banner image description, type: string }
-      - { name: photography_banner, label: Photography banner, type: image }
-      - { name: photography_banner_alt, label: Photography banner image description, type: string }
+      - { name: art_banner, label: Standalone Art banner (hidden), type: image }
+      - { name: art_banner_alt, label: Standalone Art banner image description (hidden), type: string }
+      - { name: photography_banner, label: Art & Photography banner, type: image }
+      - { name: photography_banner_alt, label: Art & Photography banner image description, type: string }
       - { name: cute-finds_banner, label: Cute Finds banner, type: image }
       - { name: cute-finds_banner_alt, label: Cute Finds banner image description, type: string }
       - { name: about_banner, label: About banner, type: image }
@@ -136,9 +136,9 @@ content:
       - { name: books-learning_banner_alt, label: Books and Learning banner image description, type: string }
       - { name: books_tile, label: Books and Learning tile (Home and About), type: image }
       - { name: books_tile_alt, label: Books and Learning tile image description, type: string }
-      - { name: art_tile, label: Art tile (Home and About), type: image }
-      - { name: art_tile_alt, label: Art tile image description, type: string }
-      - { name: photography_tile, label: Photography tile (Home and About), type: image }
-      - { name: photography_tile_alt, label: Photography tile image description, type: string }
+      - { name: art_tile, label: Standalone Art tile (hidden), type: image }
+      - { name: art_tile_alt, label: Standalone Art tile image description (hidden), type: string }
+      - { name: photography_tile, label: Art & Photography tile (Home and About), type: image }
+      - { name: photography_tile_alt, label: Art & Photography tile image description, type: string }
       - { name: finds_tile, label: Cute Finds tile (Home and About), type: image }
       - { name: finds_tile_alt, label: Cute Finds tile image description, type: string }

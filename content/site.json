@@ -22,7 +22,7 @@
     },
     {
       "slug": "photography",
-      "label": "Photography",
+      "label": "Art & Photography",
       "href": "/photography/"
     },
     {
@@ -61,8 +61,8 @@
       "slug": "photography",
       "art": "photo",
       "href": "/photography/",
-      "title": "Photography",
-      "cta": "View Photography",
+      "title": "Art & Photography",
+      "cta": "Explore the Gallery",
       "text": "Capturing the extraordinary in the ordinary.",
       "image": "img/collections/photography.webp",
       "alt": "Three photographic prints of meadow grasses, a misty coast and blossom, resting on pale linen"
@@ -112,7 +112,7 @@
           45.7
         ],
         [
-          75.0,
+          75,
           80.1
         ]
       ]
@@ -129,9 +129,9 @@
       "hero_alt": "A watercolour of pink cosmos flowers beside a ceramic palette and two brushes"
     },
     "photography": {
-      "title": "Photography",
+      "title": "Art & Photography",
       "intro": "Artistic prints, timeless moments and a little everyday magic.",
-      "meta": "Fine art and decorative photographic prints from Cloverwing Studio.",
+      "meta": "Explore Cloverwing Studio's art and photography collection, featuring fine art and decorative photographic prints.",
       "cta": "Explore the Collection",
       "gallery_heading": "The Gallery",
       "empty_title": "Coming Soon",
@@ -154,7 +154,7 @@
     "search": {
       "title": "Search",
       "intro": "Find a book, a print, a page or a little treasure.",
-      "meta": "Search the Cloverwing Studio collections — picture books, educational workbooks, original art, photography and our favourite finds.",
+      "meta": "Search the Cloverwing Studio collections — picture books, educational workbooks, art and photography, and our favourite finds.",
       "placeholder": "What are you looking for?",
       "empty": "Type something above to search our collections and pages.",
       "none_title": "Nothing found just yet.",
@@ -166,7 +166,7 @@
       "meta": "Cloverwing Studio is a creative lifestyle brand celebrating imagination, curiosity and beautiful little things.",
       "paragraphs": [
         "Cloverwing Studio is our little corner of the world dedicated to creativity, curiosity and the joy of beautiful things.",
-        "From imaginative children's stories and playful learning resources to original art, photography and delightful discoveries, we celebrate the little things that make everyday life a little more extraordinary.",
+        "From imaginative children's stories and playful learning resources to artful photography and delightful discoveries, we celebrate the little things that make everyday life a little more extraordinary.",
         "Beauty doesn't always have to serve a practical purpose, curiosity is worth nurturing at every age, and a little whimsy belongs in everyone's life."
       ],
       "emphasis_index": 2,
@@ -208,5 +208,8 @@
     "privacy": "2 December 2026",
     "terms": "2 December 2026",
     "affiliate-disclosure": "2 December 2026"
-  }
+  },
+  "hidden_collections": [
+    "art"
+  ]
 }
