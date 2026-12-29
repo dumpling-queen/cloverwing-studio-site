@@ -421,6 +421,20 @@ def wash_overrides():
         )
         if slot == "ribbon":
             rules.append(".wash::after{display:none;}")
+    # The homepage CTA uses its own decorative swipe; all other buttons
+    # keep the standard button styling. An empty or missing image restores it.
+    button_image = BACKGROUNDS.get("explore_button")
+    if button_image and (ASSETS / button_image).is_file():
+        from urllib.parse import quote
+        url = link("/assets/" + quote(button_image, safe="/"))
+        rules.append(
+            ".hero .btn--explore,.hero .btn--explore:hover,"
+            ".hero .btn--explore:focus-visible{"
+            f"background:transparent url('{url}') no-repeat center/100% 100%;"
+            "color:var(--ink);border-color:transparent;border-radius:0;"
+            "width:min(100%,20rem);min-height:5.75rem;"
+            "justify-content:center;text-align:center;padding:.6em 1.1em;}"
+        )
     if not rules:
         return ""
     return ("\n<style>/* painted washes supplied in assets/img/washes/ */\n"
@@ -547,7 +561,7 @@ def build_home():
     <h1 class="wordmark">{esc(SITE['name'])}</h1>
     <p class="tagline">{esc(TAGLINE)}</p>
     <p class="hero__lede">{'<br>'.join(esc(line) for line in WEBSITE_TEXT["home_intro"].splitlines())}</p>
-    <p><a class="btn" href="#collections">Explore the Collections {ARR}</a></p>
+    <p><a class="btn btn--explore" href="#collections">Explore the Collections {ARR}</a></p>
   </div>
 </section>
 
