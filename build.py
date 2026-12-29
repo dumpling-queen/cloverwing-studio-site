@@ -38,7 +38,10 @@ STAGING = "--staging" in sys.argv
 SITE = json.loads((CONTENT / "site.json").read_text(encoding="utf-8"))
 CATALOGUE = json.loads((CONTENT / "products.json").read_text(encoding="utf-8"))
 
-NAV = SITE["nav"]
+# Temporarily hidden collections keep their source data and CMS fields, but
+# emit no public collection pages, product pages or discovery links.
+HIDDEN_COLLECTIONS = set(SITE.get("hidden_collections", []))
+NAV = [item for item in SITE["nav"] if item["slug"] not in HIDDEN_COLLECTIONS]
 PAGES = SITE["pages"]
 BACKGROUNDS = json.loads((CONTENT / "backgrounds.json").read_text(encoding="utf-8"))
 for page_slug in ("art", "photography", "cute-finds", "about", "books-learning"):
@@ -85,6 +88,7 @@ def photo_product(photo):
 PHOTO_PRODUCTS = [photo_product(photo) for photo in PHOTOGRAPHY]
 PRODUCTS = [p for p in CATALOGUE["products"] + PHOTO_PRODUCTS
             if p.get("status") != "hidden"
+            and p["collection"] not in HIDDEN_COLLECTIONS
             and (PREVIEW or not p.get("preview_only"))]
 PRICE_NOTE = SITE.get("price_note", "")
 PAGE_URLS = []
@@ -207,7 +211,7 @@ def small_variant(rel, small_w, full_w):
         return None
     return f'srcset="{link("/assets/" + sm)} {small_w}w, {link("/assets/" + rel)} {full_w}w" '
 
-def collection_media(c, sizes="(max-width: 1000px) 44vw, 260px"):
+def collection_media(c, sizes="(max-width: 520px) 90vw, (max-width: 760px) 44vw, 33vw"):
     """The homepage tiles and the About circles both call this, so supplying
     an image in site.json updates both places at once."""
     if c.get("image"):
@@ -505,7 +509,8 @@ def brandblock(heading, intro, cta=None, cta_href="#gallery", align="center"):
 # ------------------------------------------------------------------ pages --
 
 def collection_tiles():
-    collections = [dict(collection) for collection in SITE["collections"]]
+    collections = [dict(collection) for collection in SITE["collections"]
+                   if collection["slug"] not in HIDDEN_COLLECTIONS]
     for collection in collections:
         tile_key = f"{collection['slug']}_tile"
         image = BACKGROUNDS.get(tile_key)
@@ -558,7 +563,7 @@ def build_home():
   <div class="wrap ribbon__grid">
     <h2 class="ribbon__title">A creative studio for<br>curious hearts.</h2>
     <div class="ribbon__body">
-      <p>Cloverwing Studio is a home for our books, art, photography and delightfully
+      <p>Cloverwing Studio is a home for our books, photography and delightfully
       unnecessary things &mdash; all created and curated to bring a little more beauty,
       creativity and wonder into everyday life.</p>
       <p><a class="btn btn--ghost" href="{link('/about/')}">Our Story {ARR}</a></p>
@@ -568,7 +573,7 @@ def build_home():
 """
     page(slug="home", active="home", path="index.html",
          title=f"{SITE['name']} — {TAGLINE}",
-         description=("Books, art, photography and little treasures for a more beautiful "
+         description=("Books, photography and little treasures for a more beautiful "
                       "everyday, from Cloverwing Studio."),
          body=body)
 
@@ -880,7 +885,7 @@ SEARCHABLE_PAGES = [
     ("Home", "/", "home", "books art photography cute finds treasures"),
     ("Books & Learning", "/books-learning/", "collection", "picture books workbooks children reading learning"),
     ("Art", "/art/", "collection", "original watercolour artwork prints painting"),
-    ("Photography", "/photography/", "collection", "photographs prints fine art decorative"),
+    ("Art & Photography", "/photography/", "collection", "photographs prints fine art decorative"),
     ("Cute Finds", "/cute-finds/", "collection", "gifts treasures homewares discoveries"),
     ("About & Contact", "/about/", "page", "about story contact email enquiry"),
     ("Privacy Policy", "/privacy/", "page", "privacy data information"),
@@ -902,6 +907,8 @@ def build_search_index():
             "image": "assets/" + p["image"],
         })
     for title, href, kind, words in SEARCHABLE_PAGES:
+        if href.strip("/") in HIDDEN_COLLECTIONS:
+            continue
         entries.append({"title": title, "url": href.lstrip("/") or "index.html",
                         "kind": "Page" if kind == "page" else "Collection",
                         "text": words, "image": None})
@@ -1105,7 +1112,7 @@ def build_404():
 </section>
 """
     page(slug="404", active="", path="404.html", title="Page not found",
-         description="That page could not be found. Browse the Cloverwing Studio collections of picture books, workbooks, art, photography and cute finds instead.", body=body)
+         description="That page could not be found. Browse the Cloverwing Studio collections of picture books, workbooks, art and photography, and cute finds instead.", body=body)
 
 
 
@@ -1135,7 +1142,8 @@ def main():
 
     build_home()
     build_books()
-    build_collection("art", "art", "art")
+    if "art" not in HIDDEN_COLLECTIONS:
+        build_collection("art", "art", "art")
     build_collection("photography", "photography", "photo")
     build_collection("cute-finds", "finds", "finds")
     build_product_pages()

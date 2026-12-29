@@ -91,7 +91,7 @@ Every picture is named in claude/image-replacement-list.md. To change one,
 send it to me and say which it replaces. Behind the scenes each is one line in
 content/site.json, so nothing else has to change.
 
-The four collection pictures each appear TWICE — as a square tile on the
+The visible collection pictures each appear TWICE — as a square tile on the
 homepage and inside a circle on the About page — from a single file. Change
 one, both update.
 
@@ -176,3 +176,9 @@ you can replace them one at a time rather than all at once.
 Rough sizes to aim for: ribbon and closing about 1600x600, footer about
 1800x700, title about 700x200. They are stretched to fit, so a little larger
 is safer than a little smaller.
+
+TEMPORARILY HIDDEN ART COLLECTION
+The Art collection source, catalogue entries, artwork, and CMS fields are retained.
+To restore the standalone Art collection, remove "art" from hidden_collections
+in content/site.json, then build and review on Draft. The photography collection
+continues at /photography/ with its existing photos and Art & Photography label.
