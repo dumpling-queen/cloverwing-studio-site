@@ -421,19 +421,23 @@ def wash_overrides():
         )
         if slot == "ribbon":
             rules.append(".wash::after{display:none;}")
-    # The homepage CTA uses its own decorative swipe; all other buttons
-    # keep the standard button styling. An empty or missing image restores it.
+    # One replaceable watercolour swipe for collection navigation and contact.
+    # An empty or missing image restores the original button styles.
     button_image = BACKGROUNDS.get("explore_button")
     if button_image and (ASSETS / button_image).is_file():
         from urllib.parse import quote
         url = link("/assets/" + quote(button_image, safe="/"))
         rules.append(
-            ".hero .btn--explore,.hero .btn--explore:hover,"
-            ".hero .btn--explore:focus-visible{"
+            ".btn--explore,.btn--explore:hover,.btn--explore:focus-visible{"
             f"background:transparent url('{url}') no-repeat center/100% 100%;"
             "color:#211e19;border-color:transparent;border-radius:0;"
             "width:min(100%,20rem);min-height:5.75rem;"
             "justify-content:center;text-align:center;padding:.6em 1.1em;}"
+            ".tile__cta .btn--explore,.ribbon__body .btn--explore{"
+            "width:min(100%,14rem);min-height:4.5rem;padding:.45em .8em;}"
+            ".contactform .btn--explore{"
+            "width:min(100%,16rem);min-height:5.25rem;}"
+            ".btn--explore:disabled{opacity:.55;cursor:not-allowed;transform:none;}"
         )
     if not rules:
         return ""
@@ -509,7 +513,7 @@ def page(*, slug, active, title, description, body, path):
 
 def brandblock(heading, intro, cta=None, cta_href="#gallery", align="center"):
     """Logo, wordmark, tagline, page heading, intro — shared by every page hero."""
-    button = (f'<p class="hero__act"><a class="btn" href="{cta_href}">{esc(cta)} {ARR}</a></p>'
+    button = (f'<p class="hero__act"><a class="btn btn--explore" href="{cta_href}">{esc(cta)} {ARR}</a></p>'
               if cta else "")
     return f"""
     {logo('lg')}
@@ -550,7 +554,7 @@ def build_home():
         <a class="tile__media" href="{link(t['href'])}" aria-hidden="true" tabindex="-1">{collection_media(t)}</a>
         <h3 class="tile__title"><a href="{link(t['href'])}">{esc(t['title'])}</a></h3>
         <p class="tile__text">{esc(t['text'])}</p>
-        <p class="tile__cta"><a class="btn btn--ghost" href="{link(t['href'])}">{esc(t['cta'])} {ARR}</a></p>
+        <p class="tile__cta"><a class="btn btn--ghost btn--explore" href="{link(t['href'])}">{esc(t['cta'])} {ARR}</a></p>
       </article>""" for t in collection_tiles())
 
     body = f"""
@@ -580,7 +584,7 @@ def build_home():
       <p>Cloverwing Studio is a home for our books, photography and delightfully
       unnecessary things &mdash; all created and curated to bring a little more beauty,
       creativity and wonder into everyday life.</p>
-      <p><a class="btn btn--ghost" href="{link('/about/')}">Our Story {ARR}</a></p>
+      <p><a class="btn btn--ghost btn--explore" href="{link('/about/')}">Our Story {ARR}</a></p>
     </div>
   </div>
 </section>
@@ -1013,7 +1017,7 @@ def contact_form():
         <textarea id="cf-message" name="message" rows="6" required{dis}></textarea>
       </div>
       <p class="field__act">
-        <button class="btn btn--lg" type="submit"{dis}>{esc(cfg['submit'])}</button>
+        <button class="btn btn--lg btn--explore" type="submit"{dis}>{esc(cfg['submit'])}</button>
       </p>
       <p class="formstatus" id="form-status" role="status" aria-live="polite"></p>
     </form>"""
