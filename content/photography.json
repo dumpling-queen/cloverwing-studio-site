@@ -52,5 +52,23 @@
     "short_description": "Little jewels of the garden, glistening with the delicate magic of raindrops.",
     "full_description": "Nestled amongst lush green leaves, a cluster of vibrant pink berries catches the light, each tiny droplet adding a touch of sparkle. Beyond them, soft echoes of pink dissolve into the garden, creating a quiet, dreamlike scene. A reminder that even the smallest corners of nature hold extraordinary beauty.",
     "order": 6
+  },
+  {
+    "name": "Agapanthus",
+    "slug": "agapanthus",
+    "image": "img/EDIT PB170062 Agapanthus.jpg",
+    "alt": "Delicate violet-blue agapanthus flowers and unopened buds against a softly blurred, dark green garden background.",
+    "short_description": "A quiet dance of violet-blue petals and slender green stems, capturing the delicate elegance of agapanthus in the garden.",
+    "full_description": "Among a gathering of unopened buds, a few delicate violet-blue flowers unfurl towards the light. The soft interplay of light and shadow reveals the quiet beauty of the agapanthus, capturing a fleeting moment in the garden as nature slowly awakens into bloom.",
+    "order": 7
+  },
+  {
+    "name": "White Rose",
+    "slug": "white-rose",
+    "image": "img/EDIT PB290246 White Rose Close-up.jpg",
+    "alt": "Close-up of a white rose with a soft yellow centre and delicate water droplets, set against a dark green background.",
+    "short_description": "Soft ivory petals unfurl from a golden heart, luminous against the quiet shadows of the garden.",
+    "full_description": "Emerging from the shadows of the garden, a solitary white rose reveals its softly unfolding layers of ivory and pale gold. Tiny droplets nestle between the petals, inviting a closer look at the intricate beauty so easily overlooked in everyday life. A moment of stillness, captured in bloom.",
+    "order": 8
   }
 ]
