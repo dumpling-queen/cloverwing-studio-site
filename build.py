@@ -431,7 +431,7 @@ def wash_overrides():
             ".hero .btn--explore,.hero .btn--explore:hover,"
             ".hero .btn--explore:focus-visible{"
             f"background:transparent url('{url}') no-repeat center/100% 100%;"
-            "color:var(--ink);border-color:transparent;border-radius:0;"
+            "color:#211e19;border-color:transparent;border-radius:0;"
             "width:min(100%,20rem);min-height:5.75rem;"
             "justify-content:center;text-align:center;padding:.6em 1.1em;}"
         )
