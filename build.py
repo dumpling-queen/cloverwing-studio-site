@@ -392,23 +392,26 @@ def footer():
 # is rendered for a slot with no file, so there are never placeholders.
 WASH_SLOTS = {
     "ribbon": (".ribbon.wash::before", "cover", "center"),
-    "closing": (".closing.wash::before", "cover", "center"),
+    "closing": (".closing.wash::before", "auto 100%", "left center"),
     "footer": (".site-footer::before", "cover", "center top"),
     "title": (".page-title--wash::before", "100% 100%", "center"),
 }
 WASH_EXTS = (".webp", ".png", ".jpg", ".jpeg")
 
 
+def wash_image(slot):
+    """Resolve a dashboard image or a conventional wash file."""
+    folder = ASSETS / "img" / "washes"
+    found = next((folder / f"{slot}{e}" for e in WASH_EXTS
+                  if (folder / f"{slot}{e}").exists()), None)
+    return BACKGROUNDS.get(slot) or ("img/washes/" + found.name if found else "")
+
+
 def wash_overrides():
     """CSS for whichever painted washes Josh has supplied. Empty until he does."""
     rules = []
-    folder = ASSETS / "img" / "washes"
     for slot, (sel, size, pos) in WASH_SLOTS.items():
-        found = next((folder / f"{slot}{e}" for e in WASH_EXTS
-                      if (folder / f"{slot}{e}").exists()), None)
-        image = BACKGROUNDS.get(slot)
-        if not image and found:
-            image = "img/washes/" + found.name
+        image = wash_image(slot)
         if not image:
             continue
         from urllib.parse import quote
@@ -1031,7 +1034,7 @@ def build_about():
   </div>
 </section>
 
-<section class="closing wash">
+<section class="closing wash{' closing--artwork' if wash_image('closing') else ''}">
   <div class="wrap">
     <p class="closing__text">{ICON_HEART_LG}{esc(cfg['closing'])}</p>
   </div>

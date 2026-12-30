@@ -1699,3 +1699,48 @@ p:last-child { margin-bottom: 0; }
     padding-block: 1.75rem 2.5rem;
   }
 }
+
+
+/* About closing artwork: preserve the full height of the flower and butterfly.
+   The 3:1 artwork grows with the viewport. Only the empty right-hand wash
+   can extend past the edge on small screens; the left-hand artwork stays in view. */
+.closing--artwork {
+  display: grid;
+  align-items: center;
+  min-height: max(13rem, 33.333vw);
+  padding-block: 2rem;
+  margin-block: 0 clamp(1rem, 2vw, 2rem);
+  background: radial-gradient(ellipse at 65% 40%, #f8e6e1 0%, var(--ivory) 72%);
+  overflow: hidden;
+}
+.closing--artwork.wash::before {
+  inset: 0;
+  mask-image: linear-gradient(to bottom, transparent, #000 2%, #000 97%, transparent);
+}
+.closing--artwork.wash::after { display: none; }
+.closing--artwork > .wrap {
+  max-width: none;
+  padding-inline: 27% 17%;
+}
+.closing--artwork .closing__text {
+  font-size: clamp(2rem, 4.8vw, 3.75rem);
+}
+@media (max-width: 600px) {
+  .closing--artwork {
+    min-height: 13rem;
+    padding-block: 1.5rem;
+  }
+  .closing--artwork > .wrap { padding-inline: 46% 5%; }
+  .closing--artwork .closing__text {
+    display: block;
+    font-size: clamp(1.65rem, 5.2vw, 2.4rem);
+    line-height: 1.22;
+  }
+  .closing--artwork .closing__text svg {
+    display: inline-block;
+    width: .65em;
+    height: .65em;
+    margin-right: .15em;
+    vertical-align: .02em;
+  }
+}
