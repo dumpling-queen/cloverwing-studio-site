@@ -255,6 +255,11 @@ def handdrawn_ring(seed):
 def products_in(collection, ptype=None):
     items = [p for p in LISTED if p["collection"] == collection
              and (ptype is None or p.get("type") == ptype)]
+    # These galleries follow catalogue insertion order, with the newest first.
+    # New CMS entries are appended; existing display-order fields remain
+    # compatible with the catalogue but do not control these two galleries.
+    if collection in ("photography", "cute-finds"):
+        return list(reversed(items))
     return sorted(items, key=lambda p: p.get("order", 999))
 
 
