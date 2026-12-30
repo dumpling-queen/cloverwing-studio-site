@@ -123,6 +123,10 @@ content:
         description: Decorative artwork for the lower-right edge. Use a transparent PNG or WebP.
       - { name: closing, label: About page closing wash, type: image }
       - { name: footer, label: Footer wash, type: image }
+      - name: explore_button
+        label: Watercolour button background (Explore and Send Message)
+        type: image
+        description: Shared by collection banners, collection tiles, Our Story and Send Message. Use a wide transparent PNG or WebP (about 3:1). Clear to restore the standard buttons.
       - { name: title, label: Page title wash, type: image }
       - { name: art_banner, label: Standalone Art banner (hidden), type: image }
       - { name: art_banner_alt, label: Standalone Art banner image description (hidden), type: string }
