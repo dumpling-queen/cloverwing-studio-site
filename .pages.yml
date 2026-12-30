@@ -47,7 +47,7 @@ content:
           - { name: product_info, label: Product details, type: string }
           - { name: status, label: Status, type: string }
           - { name: featured, label: Featured, type: boolean }
-          - { name: order, label: Display order, type: number }
+          - { name: order, label: Display order (books and art only), type: number }
           - { name: category, label: Category, type: string }
           - { name: badge, label: Badge, type: string }
           - { name: features, label: Features, type: string, list: true }
@@ -94,7 +94,7 @@ content:
         default: Buy Print
         options:
           values: ["Buy Print", "Download", "Shop Now"]
-      - { name: order, label: Display order, type: number }
+      - { name: order, label: Legacy display order, type: number, description: New photos automatically appear first on the website. }
   - name: website-text
     label: Website text
     type: file
