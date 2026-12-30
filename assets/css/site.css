@@ -1699,3 +1699,94 @@ p:last-child { margin-bottom: 0; }
     padding-block: 1.75rem 2.5rem;
   }
 }
+
+
+/* About closing artwork: preserve the full height of the flower and butterfly.
+   The 3:1 artwork grows with the viewport. Only the empty right-hand wash
+   can extend past the edge on small screens; the left-hand artwork stays in view. */
+.closing--artwork {
+  display: grid;
+  align-items: center;
+  min-height: max(13rem, 33.333vw);
+  padding-block: 2rem;
+  margin-block: 0 clamp(1rem, 2vw, 2rem);
+  background: var(--ivory);
+  overflow: hidden;
+}
+.closing--artwork.wash::before {
+  inset: 0;
+  mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+}
+.closing--artwork.wash::after { display: none; }
+.closing--artwork > .wrap {
+  max-width: none;
+  padding-inline: 27% 17%;
+}
+.closing--artwork .closing__text {
+  font-size: clamp(2rem, 4.8vw, 3.75rem);
+}
+@media (max-width: 600px) {
+  .closing--artwork {
+    min-height: 13rem;
+    padding-block: 1.5rem;
+  }
+  .closing--artwork > .wrap { padding-inline: 46% 5%; }
+  .closing--artwork .closing__text {
+    display: block;
+    font-size: clamp(1.65rem, 5.2vw, 2.4rem);
+    line-height: 1.22;
+  }
+  .closing--artwork .closing__text svg {
+    display: inline-block;
+    width: .65em;
+    height: .65em;
+    margin-right: .15em;
+    vertical-align: .02em;
+  }
+}
+
+
+/* Home story band: custom artwork is a complete painting, not a crop.
+   Keep the 3:1 canvas at its natural proportions and feather its paper
+   into the page. The original sage wash remains unchanged as fallback. */
+.ribbon--artwork {
+  display: grid;
+  align-items: center;
+  min-height: 33.333vw;
+  padding-block: clamp(2rem, 5vw, 4rem);
+  margin-block: clamp(1rem, 2vw, 2rem);
+  background: var(--ivory);
+  overflow: hidden;
+}
+.ribbon--artwork.wash::before {
+  inset: 50% 0 auto;
+  height: 33.333vw;
+  transform: translateY(-50%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 92%, transparent 100%);
+}
+.ribbon--artwork.wash::after { display: none; }
+.ribbon--artwork > .ribbon__grid {
+  max-width: none;
+  padding-inline: max(var(--gutter), 28%) var(--gutter);
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+@media (max-width: 820px) {
+  .ribbon--artwork {
+    min-height: 0;
+    padding-block: clamp(9rem, 28vw, 14rem) 2rem;
+  }
+  .ribbon.ribbon--artwork.wash::before {
+    top: 0;
+    bottom: auto;
+    transform: none;
+    height: clamp(9rem, 28vw, 14rem);
+    background-size: auto 100%;
+    background-position: left top;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 75%, transparent 100%);
+  }
+  .ribbon--artwork > .ribbon__grid {
+    max-width: 36rem;
+    padding-inline: var(--gutter);
+    gap: 1rem;
+  }
+}

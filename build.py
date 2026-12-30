@@ -391,24 +391,27 @@ def footer():
 # instead of the CSS gradients; delete it and the gradients come back. Nothing
 # is rendered for a slot with no file, so there are never placeholders.
 WASH_SLOTS = {
-    "ribbon": (".ribbon.wash::before", "cover", "center"),
-    "closing": (".closing.wash::before", "cover", "center"),
+    "ribbon": (".ribbon.wash::before", "contain", "left center"),
+    "closing": (".closing.wash::before", "auto 100%", "left center"),
     "footer": (".site-footer::before", "cover", "center top"),
     "title": (".page-title--wash::before", "100% 100%", "center"),
 }
 WASH_EXTS = (".webp", ".png", ".jpg", ".jpeg")
 
 
+def wash_image(slot):
+    """Resolve a dashboard image or a conventional wash file."""
+    folder = ASSETS / "img" / "washes"
+    found = next((folder / f"{slot}{e}" for e in WASH_EXTS
+                  if (folder / f"{slot}{e}").exists()), None)
+    return BACKGROUNDS.get(slot) or ("img/washes/" + found.name if found else "")
+
+
 def wash_overrides():
     """CSS for whichever painted washes Josh has supplied. Empty until he does."""
     rules = []
-    folder = ASSETS / "img" / "washes"
     for slot, (sel, size, pos) in WASH_SLOTS.items():
-        found = next((folder / f"{slot}{e}" for e in WASH_EXTS
-                      if (folder / f"{slot}{e}").exists()), None)
-        image = BACKGROUNDS.get(slot)
-        if not image and found:
-            image = "img/washes/" + found.name
+        image = wash_image(slot)
         if not image:
             continue
         from urllib.parse import quote
@@ -420,7 +423,7 @@ def wash_overrides():
             f"filter:none;opacity:1;}}"
         )
         if slot == "ribbon":
-            rules.append(".wash::after{display:none;}")
+            rules.append(".ribbon.wash::after{display:none;}")
     if not rules:
         return ""
     return ("\n<style>/* painted washes supplied in assets/img/washes/ */\n"
@@ -559,7 +562,7 @@ def build_home():
   </div>
 </section>
 
-<section class="ribbon wash">
+<section class="ribbon wash{' ribbon--artwork' if wash_image('ribbon') else ''}">
   <div class="wrap ribbon__grid">
     <h2 class="ribbon__title">A creative studio for<br>curious hearts.</h2>
     <div class="ribbon__body">
@@ -1031,7 +1034,7 @@ def build_about():
   </div>
 </section>
 
-<section class="closing wash">
+<section class="closing wash{' closing--artwork' if wash_image('closing') else ''}">
   <div class="wrap">
     <p class="closing__text">{ICON_HEART_LG}{esc(cfg['closing'])}</p>
   </div>
