@@ -1,16 +1,19 @@
 {
-  "home_flowers_left": "img/EDIT PC260606 Left Hand Flowers.2-2.png",
-  "home_flowers_right": "img/EDIT PC260606 Right Hand Flowers.3-2.png",
+  "home_flowers_left": "img/Watercolor Wild Rose Cascade-1.png",
+  "home_flowers_right": "img/Watercolor Wild Rose and Berry Sprigs-2.png",
   "footer": "img/Soft Sage and Cream Watercolor Wash.png",
+  "explore_button": "img/button-sage.webp",
   "title": "img/Sage Green Swipe.png",
   "art_banner": "img/EDIT PC030297 Jacaranda.jpg",
   "art_banner_alt": "Jacaranda",
   "photography_banner": "img/photography-banner.webp",
-  "photography_banner_alt": "Beautiful Spider",
+  "photography_banner_alt": "Photo Banner",
+  "about_banner": "img/About Banner.png",
   "books-learning_banner": "img/Warm Watercolor Grandpa and Granddaughter Book.png",
-  "books_tile": "img/Cloverwing Studio Books Banner.png",
+  "books-learning_banner_alt": "Grandpa and Child",
+  "books_tile": "img/Books Tile.png",
   "art_tile": "img/EDIT PC100470 White Cluster Flowers.jpg",
-  "photography_tile": "img/EDIT PC070354 Spider.jpg",
-  "photography_tile_alt": "Beautiful Spider",
-  "explore_button": "img/button-sage.webp"
+  "photography_tile": "img/EDIT PC240599 Pink Berries.jpg",
+  "photography_tile_alt": "Pink Lilly Pilly",
+  "finds_tile": "img/Cute FInds.png"
 }
