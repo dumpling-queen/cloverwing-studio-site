@@ -1710,12 +1710,12 @@ p:last-child { margin-bottom: 0; }
   min-height: max(13rem, 33.333vw);
   padding-block: 2rem;
   margin-block: 0 clamp(1rem, 2vw, 2rem);
-  background: radial-gradient(ellipse at 65% 40%, #f8e6e1 0%, var(--ivory) 72%);
+  background: var(--ivory);
   overflow: hidden;
 }
 .closing--artwork.wash::before {
   inset: 0;
-  mask-image: linear-gradient(to bottom, transparent, #000 2%, #000 97%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
 }
 .closing--artwork.wash::after { display: none; }
 .closing--artwork > .wrap {
@@ -1742,5 +1742,51 @@ p:last-child { margin-bottom: 0; }
     height: .65em;
     margin-right: .15em;
     vertical-align: .02em;
+  }
+}
+
+
+/* Home story band: custom artwork is a complete painting, not a crop.
+   Keep the 3:1 canvas at its natural proportions and feather its paper
+   into the page. The original sage wash remains unchanged as fallback. */
+.ribbon--artwork {
+  display: grid;
+  align-items: center;
+  min-height: 33.333vw;
+  padding-block: clamp(2rem, 5vw, 4rem);
+  margin-block: clamp(1rem, 2vw, 2rem);
+  background: var(--ivory);
+  overflow: hidden;
+}
+.ribbon--artwork.wash::before {
+  inset: 50% 0 auto;
+  height: 33.333vw;
+  transform: translateY(-50%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 92%, transparent 100%);
+}
+.ribbon--artwork.wash::after { display: none; }
+.ribbon--artwork > .ribbon__grid {
+  max-width: none;
+  padding-inline: max(var(--gutter), 28%) var(--gutter);
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+@media (max-width: 820px) {
+  .ribbon--artwork {
+    min-height: 0;
+    padding-block: clamp(9rem, 28vw, 14rem) 2rem;
+  }
+  .ribbon.ribbon--artwork.wash::before {
+    top: 0;
+    bottom: auto;
+    transform: none;
+    height: clamp(9rem, 28vw, 14rem);
+    background-size: auto 100%;
+    background-position: left top;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 75%, transparent 100%);
+  }
+  .ribbon--artwork > .ribbon__grid {
+    max-width: 36rem;
+    padding-inline: var(--gutter);
+    gap: 1rem;
   }
 }

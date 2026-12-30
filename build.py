@@ -391,7 +391,7 @@ def footer():
 # instead of the CSS gradients; delete it and the gradients come back. Nothing
 # is rendered for a slot with no file, so there are never placeholders.
 WASH_SLOTS = {
-    "ribbon": (".ribbon.wash::before", "cover", "center"),
+    "ribbon": (".ribbon.wash::before", "contain", "left center"),
     "closing": (".closing.wash::before", "auto 100%", "left center"),
     "footer": (".site-footer::before", "cover", "center top"),
     "title": (".page-title--wash::before", "100% 100%", "center"),
@@ -423,7 +423,7 @@ def wash_overrides():
             f"filter:none;opacity:1;}}"
         )
         if slot == "ribbon":
-            rules.append(".wash::after{display:none;}")
+            rules.append(".ribbon.wash::after{display:none;}")
     if not rules:
         return ""
     return ("\n<style>/* painted washes supplied in assets/img/washes/ */\n"
@@ -562,7 +562,7 @@ def build_home():
   </div>
 </section>
 
-<section class="ribbon wash">
+<section class="ribbon wash{' ribbon--artwork' if wash_image('ribbon') else ''}">
   <div class="wrap ribbon__grid">
     <h2 class="ribbon__title">A creative studio for<br>curious hearts.</h2>
     <div class="ribbon__body">
